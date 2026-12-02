@@ -1,0 +1,14 @@
+# Hadota Cafe
+
+Hadota Cafe is a cafe menu website for coffee, desserts, cold drinks, fresh juices, hot drinks, cocktails, milkshakes, and shisha.
+
+## Official menu
+- [Hadota Cafe menu](https://hadotacafe-github-io.pages.dev/Hadota_Cafe1-Final-Cardamon-Coffee-Fixed-1)
+
+## Website
+- [Hadota Cafe home](https://hadotacafe-github-io.pages.dev/)
+
+## Content
+- The menu is available in Arabic and English.
+- Menu categories and listed prices are displayed on the official menu page.
+- For current menu information, use the official menu page as the source of truth.
