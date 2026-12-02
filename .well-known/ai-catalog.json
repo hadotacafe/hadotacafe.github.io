@@ -1,0 +1,28 @@
+{
+  "specVersion": "1.0",
+  "host": {
+    "displayName": "Hadota Cafe"
+  },
+  "entries": [
+    {
+      "identifier": "urn:air:hadotacafe-github-io.pages.dev:website:menu",
+      "displayName": "Hadota Cafe Official Menu",
+      "type": "text/html",
+      "url": "https://hadotacafe-github-io.pages.dev/Hadota_Cafe1-Final-Cardamon-Coffee-Fixed-1",
+      "description": "The official bilingual Arabic and English Hadota Cafe menu, including coffee, desserts, drinks, and shisha.",
+      "tags": [
+        "Hadota Cafe",
+        "cafe",
+        "menu",
+        "coffee",
+        "desserts",
+        "Egypt"
+      ],
+      "representativeQueries": [
+        "Show me the official Hadota Cafe menu and prices.",
+        "Find coffee, desserts, and drinks on the Hadota Cafe menu.",
+        "Where can I view the Arabic and English Hadota Cafe menu?"
+      ]
+    }
+  ]
+}
