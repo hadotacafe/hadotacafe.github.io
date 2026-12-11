@@ -1,79 +1,11 @@
-name: Optimize Hadota category images
+name: Preserve approved menu visuals
 
 on:
-  push:
-
-permissions:
-  contents: write
+  workflow_dispatch:
 
 jobs:
-  optimize-images:
-    if: false # Disabled to preserve the approved original menu image references.
-    if: "!contains(github.event.head_commit.message, '[skip ci]')"
+  preserve-approved-visuals:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-        with:
-          persist-credentials: true
-      - name: Convert approved images to WebP
-        run: |
-          python -m pip install --quiet Pillow
-          python - <<'PY'
-          from PIL import Image
-          from pathlib import Path
-
-          conversions = {
-              "assets/menu/category-hot.png": "assets/menu/category-hot.webp",
-              "assets/menu/mangoKiwiBanana.png": "assets/menu/mangoKiwiBanana.webp",
-              "assets/menu/category-shisha.jpg": "assets/menu/category-shisha.webp",
-              "assets/menu/category-cold.jpg": "assets/menu/category-cold.webp",
-          }
-
-          for source, target in conversions.items():
-              src = Path(source)
-              dst = Path(target)
-              if not src.is_file():
-                  raise SystemExit(f"Missing original image: {source}")
-              with Image.open(src) as image:
-                  image.save(dst, "WEBP", quality=80, method=6)
-              print(f"{source}: {src.stat().st_size} bytes -> {dst.stat().st_size} bytes")
-          PY
-      - name: Point the menu to WebP copies
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-
-          path = Path("Hadota_Cafe1-Final-Cardamon-Coffee-Fixed-1.html")
-          html = path.read_text(encoding="utf-8")
-          replacements = {
-              "./assets/menu/category-hot.png": "./assets/menu/category-hot.webp",
-              "./assets/menu/mangoKiwiBanana.png": "./assets/menu/mangoKiwiBanana.webp",
-              "./assets/menu/category-shisha.jpg": "./assets/menu/category-shisha.webp",
-              "./assets/menu/category-cold.jpg": "./assets/menu/category-cold.webp",
-          }
-          for old, new in replacements.items():
-              old_count = html.count(old)
-              new_count = html.count(new)
-              if old_count == 1 and new_count == 0:
-                  html = html.replace(old, new)
-              elif old_count == 0 and new_count == 1:
-                  print(f"Already optimized: {new}")
-              else:
-                  raise SystemExit(
-                      f"Expected one old or one new reference for {old}; "
-                      f"found old={old_count}, new={new_count}"
-                  )
-          path.write_text(html, encoding="utf-8")
-          PY
-      - name: Commit optimized copies and HTML references
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/menu/category-hot.webp assets/menu/mangoKiwiBanana.webp assets/menu/category-shisha.webp assets/menu/category-cold.webp Hadota_Cafe1-Final-Cardamon-Coffee-Fixed-1.html
-          if git diff --cached --quiet; then
-            echo "No changes to commit"
-            exit 0
-          fi
-          git commit -m "Add WebP copies for heavy menu images [skip ci]"
-          git push
+      - name: Confirm no automatic image or design transformations
+        run: echo "No automatic image, font, or design transformations are configured."
