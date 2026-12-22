@@ -208,6 +208,13 @@ html[lang="en"] body, html[lang="en"] body button, html[lang="en"] body input, h
 @keyframes hd-live-progress{0%{width:0}30%{width:32%}65%{width:70%}88%{width:90%}100%{width:100%}}
 @media(prefers-reduced-motion:reduce){#hd-opening,#hd-opening *{transition:none!important}#hd-opening{animation:hd-opening-fallback 2.2s steps(1,end) forwards!important}#hd-opening .hd-loader-fill{animation:none!important;width:100%}}
 </style>
+
+<style id="hadota-snow-effect">
+#hadota-snow-layer{position:fixed;inset:0;z-index:9997;pointer-events:none;overflow:hidden;contain:strict}
+#hadota-snow-layer .snowflake{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,250,239,var(--o));box-shadow:0 0 5px rgba(255,255,255,.35);animation:hadota-snow-fall var(--d) linear var(--delay) infinite;will-change:transform}
+@keyframes hadota-snow-fall{0%{transform:translate3d(0,-15px,0)}50%{transform:translate3d(var(--drift),52vh,0)}100%{transform:translate3d(calc(var(--drift)*-.45),105vh,0)}}
+@media(prefers-reduced-motion:reduce){#hadota-snow-layer{display:none}}
+</style>
 </head>
 <body><main id="hd-opening" aria-label="Hadota Cafe loading"><div class="hd-scene"><div class="hd-brand"><div class="hd-brand-ar">حدوته</div><div class="hd-brand-en">HADOTA CAFE</div></div><div class="hd-loader"><div class="hd-loader-fill"></div></div><div class="hd-loader-caption">LOADING</div></div></main><div class="app">
 <header class="top"><div class="toprow"><button class="lang" onclick="toggleLang()" id="langBtn">English</button><div style="text-align:center"><div class="brand" id="brandName">حدوته</div><div class="tag">COFFEE · DESSERT · MOMENTS</div><div style="height:1px;width:105px;margin:7px auto 0;background:linear-gradient(90deg,transparent,#cda45d,transparent)"></div></div><span style="font-size:22px;color:#e4c58e">✦</span></div></header>
@@ -314,4 +321,8 @@ if ("serviceWorker" in navigator) {
 }
 </script><script id="hadota-opening-screen-live-script">
 (()=>{const intro=document.getElementById('hd-opening');if(!intro)return;const finish=()=>{if(!intro.isConnected)return;intro.classList.add('hd-leave');window.setTimeout(()=>intro.remove(),900)};intro.addEventListener('click',finish,{once:true});finish();})();
-</script></body></html>
+</script>
+<script id="hadota-snow-effect-script">
+(()=>{if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;const layer=document.createElement('div');layer.id='hadota-snow-layer';layer.setAttribute('aria-hidden','true');const count=window.innerWidth<600? thirtyFive():55;for(let i=0;i<count;i++){const f=document.createElement('i');f.className='snowflake';f.style.setProperty('--x',Math.random()*100+'vw');f.style.setProperty('--s',(2+Math.random()*4)+'px');f.style.setProperty('--o',(0.35+Math.random()*0.55).toFixed(2));f.style.setProperty('--d',(8+Math.random()*13)+'s');f.style.setProperty('--delay',(-Math.random()*20)+'s');f.style.setProperty('--drift',(-35+Math.random()*70)+'px');layer.appendChild(f)}document.body.appendChild(layer);function thirtyFive(){return 35}})();
+</script>
+</body></html>
