@@ -211,7 +211,7 @@ html[lang="en"] body, html[lang="en"] body button, html[lang="en"] body input, h
 
 <style id="hadota-snow-effect">
 #hadota-snow-layer{position:fixed;inset:0;z-index:9997;pointer-events:none;overflow:hidden;contain:strict}
-#hadota-snow-layer .snowflake{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,250,239,var(--o));box-shadow:0 0 5px rgba(255,255,255,.35);animation:hadota-snow-fall var(--d) linear var(--delay) infinite;will-change:transform}
+#hadota-snow-layer .snowflake{display:block;position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,250,239,var(--o));box-shadow:0 0 5px rgba(255,255,255,.35);animation:hadota-snow-fall var(--d) linear var(--delay) infinite;will-change:transform}
 @keyframes hadota-snow-fall{0%{transform:translate3d(0,-15px,0)}50%{transform:translate3d(var(--drift),52vh,0)}100%{transform:translate3d(calc(var(--drift)*-.45),105vh,0)}}
 @media(prefers-reduced-motion:reduce){#hadota-snow-layer{display:none}}
 </style>
